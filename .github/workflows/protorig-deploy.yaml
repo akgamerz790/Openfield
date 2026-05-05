@@ -1,0 +1,41 @@
+# Endfield Systems Protorig Build Protocol
+# DIJIANG_BUILD_PROTOCOL
+name: "Endfield Systems Build Protocol"
+
+on:
+  push:
+    branches: [ "main", "develop", "original" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  protorig-compile:
+    name: PROTORIG_COMPILE
+    runs-on: windows-latest
+
+    steps:
+      - name: SIGNAL_ACQUISITION
+        uses: actions/checkout@v4
+
+      - name: ORIGINIUM_CORE_SETUP
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: DEPENDENCY_RESTORE
+        run: dotnet restore Openfield.slnx
+
+      - name: PROTORIG_BUILD
+        run: dotnet build Openfield.slnx --configuration Release --no-restore
+
+      - name: INTEGRITY_VERIFICATION
+        run: dotnet test Openfield.slnx --configuration Release --no-build --verbosity normal
+        continue-on-error: true
+
+      - name: ARTIFACT_DEPLOY
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfield-build
+          path: |
+            **/bin/Release/net10.0-windows/Openfield.exe
+            **/bin/Release/net10.0-windows/*.dll
