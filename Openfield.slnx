@@ -1,0 +1,18 @@
+<Solution>
+	<!-- Openfield (Main WPF Application) -->
+	<Project Path="Openfield.csproj" />
+	<!-- Openfield.Endfield -->
+	<Project Path="Openfield.Endfield/Openfield.Endfield.csproj" />
+	<!-- Openfield.Minecraft -->
+	<Project Path="Openfield.Minecraft/Openfield.Minecraft.csproj" />
+	<!-- Openfield.Core -->
+	<Project Path="Openfield.Core/Openfield.Core.csproj" />
+	<!-- Openfield.Auth -->
+	<Project Path="Openfield.Auth/Openfield.Auth.csproj" />
+	<!-- Openfield.AccountManager -->
+	<Project Path="Openfield.AccountManager/Openfield.AccountManager.csproj" />
+	<!-- Openfield.LoggingService -->
+	<Project Path="Openfield.LoggingService/Openfield.LoggingService.csproj" />
+	<!-- Openfield.TelemetryService -->
+	<Project Path="Openfield.TelemetryService/Openfield.TelemetryService.csproj" />
+</Solution>

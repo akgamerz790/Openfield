@@ -1,0 +1,7 @@
+{
+    // Ignored Folders Excluded
+        "files.exclude": {
+        "**/**.vs": true,
+        "**/**.ini": true
+    }
+}
