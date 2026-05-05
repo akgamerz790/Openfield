@@ -5,8 +5,103 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Openfield"
         mc:Ignorable="d"
-        Title="Openfield" Height="450" Width="800">
-    <Grid>
+        Title="Openfield" Height="450" Width="800"
+        WindowStyle="SingleBorderWindow"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF111111" d:HorizontalAlignment="Center" d:VerticalAlignment="Center">
 
-    </Grid>
+    <!-- Step 1: WindowChrome MUST be a direct child of the Window, or set via property syntax -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="38" CornerRadius="0" GlassFrameThickness="0" />
+    </WindowChrome.WindowChrome>
+
+    <!-- Step 2: The actual UI root -->
+    <Border BorderBrush="#FF2C2C2C" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="38"/>
+                <!-- Titlebar -->
+                <RowDefinition Height="*"/>
+                <!-- Content -->
+            </Grid.RowDefinitions>
+
+            <!-- Titlebar Section -->
+            <Border x:Name="TitleBar" Grid.Row="0" Background="#FF0C0C0C" BorderBrush="#FF2C2C2C" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Brand Section -->
+                    <StackPanel Grid.Column="0" Margin="16,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Grid Height="18" Margin="0,0,8,0" Width="18">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Border Background="#FFC8F53C" Grid.Column="0" Grid.Row="0" Margin="-1,-1,1,1"/>
+                            <Border Background="#FF8AAF28" Grid.Column="1" Grid.Row="0" Margin="1,-1,-1,1"/>
+                            <Border Background="#FF8AAF28" Grid.Column="0" Grid.Row="1" Margin="-1,1,1,-1"/>
+                            <Border Background="#FF7A5C3A" Grid.Column="1" Grid.Row="1" Margin="1,1,-1,-1"/>
+                        </Grid>
+                        <TextBlock FontSize="12" FontWeight="Bold" Foreground="#FFF0F0F0" Text="Openfield" VerticalAlignment="Center"/>
+                        <TextBlock FontSize="10" Foreground="#FF585858" Margin="6,0,0,0" Text="v2.4.1" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Window Controls -->
+                    <!-- XAML_IO: Unsupported attribute removed: WindowChrome.IsHitTestVisibleInChrome="True" -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button x:Name="MinimizeButton" Content="—" Click="MinimizeButton_Click" Style="{DynamicResource WindowControlButtonStyle}"/>
+                        <Button x:Name="MaximizeButton" Content="□" Click="MaximizeButton_Click" Style="{DynamicResource WindowControlButtonStyle}"/>
+                        <Button x:Name="CloseButton" Content="✕" Click="CloseButton_Click" Style="{DynamicResource WindowCloseButtonStyle}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Content -->
+            <Grid Grid.Row="1">
+                <Grid Margin="0,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="816" Height="424" Background="#FF111111" >
+                    <StackPanel Margin="0,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="160" Height="408" Orientation="Vertical" Background="#FF181818" >
+                        <Border BorderBrush="#2c2c2c" BorderThickness="1" CornerRadius="5">
+                            <Grid Height="50" Background="#FF0C0C0C" />
+                        </Border>
+
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+
+    <!-- Simple Styles for Buttons (Optional: Move to App.xaml later) -->
+    <Window.Resources>
+        <Style x:Key="WindowControlButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#FFA0A0A0"/>
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="#FF1E1E1E" BorderThickness="1,0,0,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="WindowCloseButtonStyle" TargetType="Button" BasedOn="{StaticResource WindowControlButtonStyle}">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FFE84A4A"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
 </Window>
