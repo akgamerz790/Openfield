@@ -1,6 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<ItemGroup>
+	  <None Include="Openfield.ArtWorks\AppIcon.ico">
+	    <Pack>True</Pack>
+	    <PackagePath>\</PackagePath>
+	  </None>
+	</ItemGroup>
+
+	<ItemGroup>
 	<!-- Openfield.Endfield -->
 		<ProjectReference Include="Openfield.Endfield\Openfield.Endfield.csproj" />
 	<!-- Openfield.Auth -->
@@ -23,7 +30,11 @@
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<UseWPF>true</UseWPF>
+		<ApplicationIcon>Openfield.ArtWorks\AppIcon.ico</ApplicationIcon>
 		<DefaultItemExcludes>$(DefaultItemExcludes);Openfield.Auth\**;Openfield.AccountManager\**;Openfield.*\**</DefaultItemExcludes>
+		<Authors>akgamerz_790, Openfield</Authors>
+		<Company>Endfield Industries</Company>
+		<Description>Openfield Minecraft Launcher by Endfield Industries.</Description>
 	</PropertyGroup>
 
 </Project>
