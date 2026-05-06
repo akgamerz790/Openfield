@@ -5,10 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Openfield"
         mc:Ignorable="d"
-        Title="Openfield" Height="450" Width="800"
+        Title="Openfield" Height="720" Width="1080"
         WindowStyle="SingleBorderWindow"
         WindowStartupLocation="CenterScreen"
-        Background="#FF111111" d:HorizontalAlignment="Center" d:VerticalAlignment="Center">
+        Background="#FF111111" d:HorizontalAlignment="Center" d:VerticalAlignment="Center"
+        ResizeMode="NoResize">
 
     <!-- Step 1: WindowChrome MUST be a direct child of the Window, or set via property syntax -->
     <WindowChrome.WindowChrome>
