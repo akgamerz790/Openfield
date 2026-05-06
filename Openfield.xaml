@@ -5,8 +5,166 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Openfield"
         mc:Ignorable="d"
-        Title="Openfield" Height="450" Width="800">
-    <Grid>
+        Title="Openfield" Height="720" Width="1080"
+        WindowStyle="SingleBorderWindow"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF111111" d:HorizontalAlignment="Center" d:VerticalAlignment="Center"
+        ResizeMode="NoResize">
 
+    <!-- Step 1: WindowChrome MUST be a direct child of the Window, or set via property syntax -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="38" CornerRadius="0" GlassFrameThickness="0" />
+    </WindowChrome.WindowChrome>
+
+    <!-- Step 2: The actual UI root -->
+    <Border BorderBrush="#FF2C2C2C" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="38"/>
+                <!-- Titlebar -->
+                <RowDefinition Height="*"/>
+                <!-- Content -->
+            </Grid.RowDefinitions>
+
+            <!-- Titlebar Section -->
+            <Border x:Name="TitleBar" Grid.Row="0" Background="#FF0C0C0C" BorderBrush="#FF2C2C2C" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Brand Section -->
+                    <StackPanel Grid.Column="0" Margin="16,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Grid Height="18" Margin="0,0,8,0" Width="18">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Border Background="#FFC8F53C" Grid.Column="0" Grid.Row="0" Margin="-1,-1,1,1"/>
+                            <Border Background="#FF8AAF28" Grid.Column="1" Grid.Row="0" Margin="1,-1,-1,1"/>
+                            <Border Background="#FF8AAF28" Grid.Column="0" Grid.Row="1" Margin="-1,1,1,-1"/>
+                            <Border Background="#FF7A5C3A" Grid.Column="1" Grid.Row="1" Margin="1,1,-1,-1"/>
+                        </Grid>
+                        <TextBlock FontSize="12" FontWeight="Bold" Foreground="#FFF0F0F0" Text="Openfield" VerticalAlignment="Center"/>
+                        <TextBlock FontSize="10" Foreground="#FF585858" Margin="6,0,0,0" Text="v2.4.1" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Window Controls -->
+                    <!-- XAML_IO: Unsupported attribute removed: WindowChrome.IsHitTestVisibleInChrome="True" -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Button x:Name="MinimizeButton" Content="—" Click="MinimizeButton_Click" Style="{DynamicResource WindowMinimizeButtonStyle}"/>
+                        <Button x:Name="MaximizeButton" Content="□" Click="MaximizeButton_Click" Style="{DynamicResource WindowResizeButtonStyle}"/>
+                        <Button x:Name="CloseButton" Content="✕" Click="CloseButton_Click" Style="{DynamicResource WindowCloseButtonStyle}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Content -->
+            <Grid Grid.Row="1">
+                <!-- Define two columns: sidebar (160px fixed) + main content (* = takes remaining space) -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Sidebar (was your StackPanel) -->
+                <Border Grid.Column="0" Background="#FF181818">
+                    <StackPanel Orientation="Vertical">
+                        <!-- Profile Card -->
+                        <Border BorderBrush="#2c2c2c" BorderThickness="2" CornerRadius="0">
+                            <Grid Height="50" Background="#FF0C0C0C">
+                                <!-- Avatar border -->
+                                <Border BorderBrush="#c8f53c" 
+                                        BorderThickness="2" 
+                                        CornerRadius="0"
+                                        Margin="8,8,0,0"
+                                        HorizontalAlignment="Left"
+                                        Width="30" 
+                                        Height="30" 
+                                        VerticalAlignment="Top">
+                                    <Image x:Name="ProfileImage" Stretch="UniformToFill" />
+                                </Border>
+                                <!-- Username -->
+                                <TextBlock Text="akgamerz_790" 
+                                            FontSize="13" 
+                                            Margin="48,0,8,8" 
+                                            HorizontalAlignment="Stretch" 
+                                            VerticalAlignment="Center" 
+                                            TextTrimming="CharacterEllipsis"
+                                            FontWeight="Bold" 
+                                            Foreground="White" />
+                                <!-- Edition text -->
+                                <TextBlock Text="Java Edition" 
+                                        FontSize="14" 
+                                        Margin="48,24,0,0" 
+                                        HorizontalAlignment="Left" 
+                                        VerticalAlignment="Top" 
+                                        Height="24" 
+                                        Foreground="#FF585858" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Add more sidebar items here (e.g., navigation buttons) -->
+                    </StackPanel>
+                </Border>
+
+    <!-- Main Content Area (currently empty – add your main UI here) -->
+    <Grid Grid.Column="1" Background="#FF111111">
+        <!-- Your main content goes here -->
     </Grid>
+</Grid>
+        </Grid>
+    </Border>
+
+    <!-- Simple Styles for Buttons -->
+    <Window.Resources>
+        <Style x:Key="WindowControlButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#FFA0A0A0"/>
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="#FF1E1E1E" BorderThickness="1,0,0,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Styles for Window Close Button -->
+        <Style x:Key="WindowCloseButtonStyle" TargetType="Button" BasedOn="{StaticResource WindowControlButtonStyle}">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FFE84A4A"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <!-- Styles for Window Resize Button -->
+        <Style x:Key="WindowResizeButtonStyle" TargetType="Button" BasedOn="{StaticResource WindowControlButtonStyle}">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#202020"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <!-- Styles for Window Minimize Button -->
+        <Style x:Key="WindowMinimizeButtonStyle" TargetType="Button" BasedOn="{StaticResource WindowControlButtonStyle}">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#202020"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
 </Window>
