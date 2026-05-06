@@ -55,7 +55,7 @@
 
                     <!-- Window Controls -->
                     <!-- XAML_IO: Unsupported attribute removed: WindowChrome.IsHitTestVisibleInChrome="True" -->
-                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True">
                         <Button x:Name="MinimizeButton" Content="—" Click="MinimizeButton_Click" Style="{DynamicResource WindowControlButtonStyle}"/>
                         <Button x:Name="MaximizeButton" Content="□" Click="MaximizeButton_Click" Style="{DynamicResource WindowControlButtonStyle}"/>
                         <Button x:Name="CloseButton" Content="✕" Click="CloseButton_Click" Style="{DynamicResource WindowCloseButtonStyle}"/>
@@ -77,7 +77,7 @@
         </Grid>
     </Border>
 
-    <!-- Simple Styles for Buttons (Optional: Move to App.xaml later) -->
+    <!-- Simple Styles for Buttons -->
     <Window.Resources>
         <Style x:Key="WindowControlButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
